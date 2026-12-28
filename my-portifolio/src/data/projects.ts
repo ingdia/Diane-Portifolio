@@ -21,10 +21,11 @@ export type Tone = 'blue' | 'earth' | 'ink' | 'clay'
 export interface Project {
   slug: string
   name: string
-  /** One line for the tile on the home page. */
+  /** One line for the home page. \u2060 after a hyphen stops the word from splitting across lines. */
   tagline: string
   role: string
   tone: Tone
+  pattern: 'diamonds' | 'zigzag'
   images: string[]
   phone?: boolean
   about: string[]
@@ -39,9 +40,10 @@ export const projects: Project[] = [
   {
     slug: 'auditinsight',
     name: 'AuditInsight',
-    tagline: 'Bookkeeping, evidence and e-signatures for small businesses and NGOs in Rwanda',
+    tagline: 'Bookkeeping, evidence and e-\u2060signatures for small businesses and NGOs in Rwanda',
     role: 'Main contributor to the web app, and developer on the API',
     tone: 'blue',
+    pattern: 'zigzag',
     images: [auditinsight],
     about: [
       'Paper receipts and contracts get lost, and an audit needs proof for every transaction. AuditInsight keeps each document next to the transaction it supports, so the records are in order before the auditor asks.',
@@ -64,9 +66,10 @@ export const projects: Project[] = [
   {
     slug: 'visionguard',
     name: 'VisionGuard',
-    tagline: 'The company behind E-Mboni, a wearable assistant for people who are blind',
+    tagline: 'The company behind E-\u2060Mboni, a wearable assistant for people who are blind',
     role: 'Chief Technology Officer',
     tone: 'ink',
+    pattern: 'diamonds',
     images: [eMboni],
     about: [
       'E-Mboni is a small camera you wear. It spots obstacles and hazards, then says out loud what is ahead.',
@@ -91,6 +94,7 @@ export const projects: Project[] = [
     tagline: 'Tracks learners and cohorts in digital skills training',
     role: 'SheCanCODE capstone, most commits on the web app',
     tone: 'earth',
+    pattern: 'diamonds',
     images: [dseMe],
     about: [
       'Training programmes have to show who attended, who finished and what they learned. This platform gives facilitators, programme managers and donors one place to follow every cohort.',
@@ -116,6 +120,7 @@ export const projects: Project[] = [
     tagline: 'Lets parents follow the school bus live',
     role: 'Mobile developer in a team of four',
     tone: 'clay',
+    pattern: 'zigzag',
     images: [saferideLogin, saferideRegister],
     phone: true,
     about: [
@@ -139,7 +144,8 @@ export const projects: Project[] = [
     name: 'EDU-Bridge',
     tagline: 'English, digital skills and mentors for public day school students',
     role: 'Built alone, web app and API',
-    tone: 'clay',
+    tone: 'blue',
+    pattern: 'diamonds',
     images: [eduBridge],
     about: [
       'Students in public day schools often leave without practice in English, computers or job applications. EDU-Bridge gives them lessons in all three, and a mentor to talk to.',
@@ -163,7 +169,8 @@ export const projects: Project[] = [
     name: 'FarmHub',
     tagline: 'A marketplace, equipment rental and pest diagnosis for farmers',
     role: 'Frontend developer in a team of six',
-    tone: 'earth',
+    tone: 'ink',
+    pattern: 'zigzag',
     images: [farmhub],
     about: [
       'FarmHub lets farmers sell to each other, rent equipment and check a sick plant from a photo. The team built it with a React frontend and a Spring Boot API.',
@@ -185,7 +192,8 @@ export const projects: Project[] = [
     name: 'Document Classifier',
     tagline: 'Sorts the scanned papers in a credit application',
     role: 'Built alone, from data to deployment',
-    tone: 'blue',
+    tone: 'clay',
+    pattern: 'diamonds',
     images: [docClassifier],
     about: [
       'Before a credit decision, a lender has to sort everything an applicant hands in. This tool reads a scanned page and says which of nine types it is, such as an invoice, a budget or a letter.',
@@ -207,7 +215,8 @@ export const projects: Project[] = [
     name: 'ALU Spark',
     tagline: 'Internships at student-led startups',
     role: 'Built alone',
-    tone: 'ink',
+    tone: 'earth',
+    pattern: 'zigzag',
     images: [aluSparkRole, aluSparkAdmin],
     phone: true,
     about: [

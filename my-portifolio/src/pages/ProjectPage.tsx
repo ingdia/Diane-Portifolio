@@ -48,8 +48,8 @@ function ProjectPage() {
               </ul>
             </div>
           </div>
-          <ProjectVisual project={project} className={project.phone ? 'mt-12 max-h-[27rem]' : 'mt-12'} />
         </div>
+        <ProjectVisual project={project} className="mt-12 aspect-[4/3] md:mt-16 md:aspect-[2/1] md:max-h-[46rem] md:w-full" frame="w-[86%] md:w-[62%] md:max-w-[62rem]" />
       </div>
 
       <div className="wrap grid gap-x-16 gap-y-12 py-16 md:grid-cols-[1.6fr_1fr] md:py-24">
