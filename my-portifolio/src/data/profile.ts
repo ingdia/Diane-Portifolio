@@ -13,6 +13,12 @@ export const timeline = [
     detail: 'A React Native app for field teams, web dashboards, and APIs in Python.',
   },
   {
+    when: 'June 2026 to now',
+    what: 'Co-founder and research lead',
+    where: 'DialSense, Kigali, part-time',
+    detail: 'A healthcare technology startup. I lead the research and turn what we find into decisions about the product.',
+  },
+  {
     when: '2026 to now',
     what: 'Chief Technology Officer',
     where: 'VisionGuard, Kigali',
@@ -28,19 +34,19 @@ export const timeline = [
     when: 'January to June 2026',
     what: 'Software engineer intern',
     where: 'Igire Rwanda Organization, home of SheCanCODE',
-    detail: 'Built the SheCanCODE website in Next.js, and backend services in Java and Spring Boot.',
+    detail: 'Built the SheCanCODE website in Next.js, and backend services in Java and Spring Boot. Took part in code reviews and supported other developers.',
   },
   {
     when: 'September 2025 to February 2026',
     what: 'Software engineer trainee',
     where: 'Igire Rwanda Organization, SheCanCODE bootcamp',
-    detail: 'Worked in the capstone team on DSE & ME, a platform that tracks digital skills training.',
+    detail: 'Worked in the capstone team on DSE & ME, a platform that tracks digital skills training. Received a Certificate of Excellence as one of the highest achievers in the group.',
   },
   {
     when: 'April 2025 to April 2026',
     what: 'Full-stack and mobile engineer',
     where: '3DP, Data Driven Decision Partners, Kigali',
-    detail: 'Hired on the recommendation of kLab TekHer. Worked on several software projects.',
+    detail: 'Hired on the recommendation of kLab TekHer. Led the software engineering team: coordinated the work, guided the technical choices and supported the other developers.',
   },
   {
     when: 'September 2024 to July 2027',
@@ -51,7 +57,7 @@ export const timeline = [
     when: 'December 2024 to August 2025',
     what: 'Software engineer apprentice',
     where: 'kLab, Kigali',
-    detail: 'Built FoSupply, a React Native app that connects farmers to markets.',
+    detail: 'Selected for the TekHer program. Built FoSupply, a React Native app that connects farmers to markets.',
   },
   {
     when: 'January to May 2024',
