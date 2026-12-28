@@ -14,7 +14,7 @@ const places = [
 /** The outer two line up with the edges of the page, and the middle one stands in front. */
 const windows = [
   { slug: 'dse-me', place: 'left-0 top-10 w-[40%] md:top-14 md:w-[36%]' },
-  { slug: 'farmhub', place: 'right-0 top-10 w-[40%] md:top-14 md:w-[36%]' },
+  { slug: 'shecancode-web', place: 'right-0 top-10 w-[40%] md:top-14 md:w-[36%]' },
   { slug: 'auditinsight', place: 'left-[18%] top-0 w-[64%] md:left-[27%] md:w-[46%]' },
 ]
 

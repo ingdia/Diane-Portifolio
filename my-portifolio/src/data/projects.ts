@@ -4,6 +4,7 @@ import dseMe from '../assets/projects/dse-me.webp'
 import eduBridge from '../assets/projects/edu-bridge.webp'
 import saferideLogin from '../assets/projects/saferide-login.webp'
 import saferideRegister from '../assets/projects/saferide-register.webp'
+import shecancode from '../assets/projects/shecancode.webp'
 import farmhub from '../assets/projects/farmhub.webp'
 import docClassifier from '../assets/projects/doc-classifier.webp'
 import aluSparkRole from '../assets/projects/alu-spark-role.webp'
@@ -30,6 +31,8 @@ export interface Project {
   turns: Turns
   images: string[]
   phone?: boolean
+  /** Has its own page, but is listed under "More projects". */
+  minor?: boolean
   about: string[]
   /** What I built, taken from my own commits and pull requests. */
   built: string[]
@@ -167,27 +170,25 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'farmhub',
-    name: 'FarmHub',
-    tagline: 'A marketplace, equipment rental and pest diagnosis for farmers',
-    role: 'Frontend developer in a team of six',
-    tone: 'ink',
+    slug: 'shecancode-web',
+    name: 'SheCanCODE website',
+    tagline: 'A website for a coding bootcamp for women in Rwanda',
+    role: 'Built alone, design and frontend',
+    tone: 'blue',
     turns: [0, 2, 2, 0],
-    images: [farmhub],
+    images: [shecancode],
     about: [
-      'FarmHub lets farmers sell to each other, rent equipment and check a sick plant from a photo. The team built it with a React frontend and a Spring Boot API.',
+      'SheCanCODE teaches women to code, and I took part in its program. This website shows what they can learn there, and leads them from choosing a course to applying.',
     ],
     built: [
-      'The marketplace, product pages and the shopping cart.',
-      'The equipment page, with filters, booking and payment options.',
-      'The farmer’s dashboard, with selling, orders, equipment and profile.',
-      'The navigation, footer and about page.',
+      'The home page, with the programs, stories from learners, news and partners.',
+      'The course list, and a page for each course with its lessons, requirements and outcomes.',
+      'The screens of a five-step application form, with a bar that shows progress.',
+      'A blog with categories, and a careers page with filters for job type and level.',
+      'The about and contact pages, and a layout that fits phones, tablets and laptops.',
     ],
-    stack: ['React', 'Tailwind CSS', 'Java', 'Spring Boot', 'MySQL'],
-    links: [
-      { label: 'Visit FarmHub', href: 'https://farm-hub-brown.vercel.app' },
-      { label: 'Code', href: gh('k10-j/farm_hub') },
-    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    links: [{ label: 'Visit the website', href: 'https://she-can-code-web.vercel.app' }],
   },
   {
     slug: 'document-classifier',
@@ -234,6 +235,30 @@ export const projects: Project[] = [
     links: [
       { label: 'Watch the demo', href: 'https://www.youtube.com/watch?v=I3LmmUz1K48' },
       { label: 'Code', href: gh('ingdia/alu_spark') },
+    ],
+  },
+  {
+    slug: 'farmhub',
+    name: 'FarmHub',
+    tagline: 'A marketplace, equipment rental and pest diagnosis for farmers',
+    role: 'Frontend developer in a team of six',
+    tone: 'ink',
+    turns: [0, 1, 3, 2],
+    images: [farmhub],
+    minor: true,
+    about: [
+      'FarmHub lets farmers sell to each other, rent equipment and check a sick plant from a photo. The team built it with a React frontend and a Spring Boot API.',
+    ],
+    built: [
+      'The marketplace, product pages and the shopping cart.',
+      'The equipment page, with filters, booking and payment options.',
+      'The farmer’s dashboard, with selling, orders, equipment and profile.',
+      'The navigation, footer and about page.',
+    ],
+    stack: ['React', 'Tailwind CSS', 'Java', 'Spring Boot', 'MySQL'],
+    links: [
+      { label: 'Visit FarmHub', href: 'https://farm-hub-brown.vercel.app' },
+      { label: 'Code', href: gh('k10-j/farm_hub') },
     ],
   },
 ]
