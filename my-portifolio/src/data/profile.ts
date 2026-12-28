@@ -2,7 +2,7 @@ export const profile = {
   name: 'Diane Ingabire',
   email: 'ngabirediane02@gmail.com',
   github: 'https://github.com/ingdia',
-  linkedin: 'https://www.linkedin.com/in/diane-ingabire-6855a4354/',
+  linkedin: 'https://www.linkedin.com/in/diane-ingabire-80881a345/',
 }
 
 export const timeline = [
