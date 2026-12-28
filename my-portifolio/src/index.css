@@ -72,12 +72,26 @@ h3 {
     rotate 450ms;
 }
 
+/* The bands open out from the portrait when the page loads. */
+.band {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: open 600ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes open {
+  from {
+    transform: scale(0.7);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   * {
+    animation: none !important;
     transition: none !important;
   }
 }
