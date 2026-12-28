@@ -7,6 +7,12 @@ export const profile = {
 
 export const timeline = [
   {
+    when: 'July 2026 to now',
+    what: 'Full-stack and mobile developer',
+    where: 'EarthEnable (Tube Heza), Kigali',
+    detail: 'A React Native app for field teams, web dashboards, and APIs in Python.',
+  },
+  {
     when: '2026 to now',
     what: 'Chief Technology Officer',
     where: 'VisionGuard, Kigali',
@@ -19,21 +25,21 @@ export const timeline = [
     detail: 'Main contributor to the web app, and a developer on the Java API.',
   },
   {
-    when: 'December 2025 to February 2026',
-    what: 'Capstone developer',
-    where: 'SheCanCODE, Igire Rwanda Organization',
-    detail: 'Most commits on the web app of a monitoring platform for digital skills training.',
+    when: 'September 2025 to April 2026',
+    what: 'Software developer intern',
+    where: 'Igire Rwanda Organization, home of SheCanCODE',
+    detail: 'Started as a trainee. Built the SheCanCODE website, and worked on DSE & ME, a platform that tracks digital skills training.',
   },
   {
-    when: 'From December 2024',
-    what: 'Full-stack developer intern',
-    where: 'kLab TekHer program, Kigali',
-    detail: 'One of 15 people chosen to move on from web to mobile development.',
-  },
-  {
-    when: '2024 to now',
+    when: 'September 2024 to July 2027',
     what: 'BA Software Engineering',
     where: 'African Leadership University, Kigali',
+  },
+  {
+    when: 'April 2024 to August 2025',
+    what: 'Full-stack and mobile developer intern',
+    where: 'kLab, Kigali',
+    detail: 'Built FoSupply, a React Native app that connects farmers to markets.',
   },
   {
     when: 'January to May 2024',

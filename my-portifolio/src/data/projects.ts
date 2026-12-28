@@ -178,7 +178,7 @@ export const projects: Project[] = [
     turns: [0, 2, 2, 0],
     images: [shecancode],
     about: [
-      'SheCanCODE teaches women to code, and I took part in its program. This website shows what they can learn there, and leads them from choosing a course to applying.',
+      'SheCanCODE teaches women to code. I built this website during my internship at Igire Rwanda Organization, which runs the program. It shows what they can learn there, and leads them from choosing a course to applying.',
     ],
     built: [
       'The home page, with the programs, stories from learners, news and partners.',

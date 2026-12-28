@@ -7,7 +7,7 @@ import { projects } from '../data/projects'
 const places = [
   { name: 'VisionGuard', role: 'Chief Technology Officer' },
   { name: 'AuditInsight', role: 'Main web contributor' },
-  { name: 'SheCanCODE', role: 'Capstone developer' },
+  { name: 'SheCanCODE', role: 'Software developer intern' },
   { name: 'African Leadership University', role: 'BA Software Engineering' },
 ]
 
