@@ -90,7 +90,7 @@ export const projects: Project[] = [
     links: [
       { label: 'Visit VisionGuard', href: 'https://visionguard.digital' },
       { label: 'Read the story on KURA', href: 'https://kura.rw/how-esther-turned-a-disability-challenge-into-an-ai-solution/' },
-      { label: 'Code', href: gh('Esther447/VisionGuard') },
+      { label: 'Code', href: gh('ingdia/VisionGuard') },
     ],
   },
   {
