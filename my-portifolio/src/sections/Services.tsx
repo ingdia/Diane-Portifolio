@@ -1,7 +1,6 @@
 import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import SectionTitle from '../components/SectionTitle'
-import TileBoard from '../components/TileBoard'
 import { projects } from '../data/projects'
 import { services } from '../data/services'
 
@@ -11,9 +10,16 @@ function Services() {
       <SectionTitle rw="Serivisi">Services</SectionTitle>
       <p className="mt-4 max-w-[56ch] text-lg">What I can build for you or your team, with work you can look at first.</p>
       <ul className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-        {services.map(({ name, summary, turns, examples }) => (
-          <li key={name} className="group row-span-5 grid grid-rows-subgrid gap-0">
-            <TileBoard columns={4} rows={2} turns={turns} tileClass="group-hover:[rotate:90deg]" className="w-full overflow-hidden rounded-xl" />
+        {services.map(({ name, summary, image, examples }) => (
+          <li key={name} className="row-span-5 grid grid-rows-subgrid gap-0">
+            <img
+              src={image.src}
+              alt={image.alt}
+              width={800}
+              height={600}
+              loading="lazy"
+              className="aspect-4/3 w-full rounded-xl border border-ink/15 object-cover dark:border-white/20"
+            />
             <h3 className="mt-5 text-xl">{name}</h3>
             <p className="mt-2">{summary}</p>
             <p className="mt-3 text-[15px]">
