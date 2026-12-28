@@ -21,7 +21,8 @@ const windows = [
 function Hero() {
   return (
     <section id="home">
-      <div className="relative overflow-hidden bg-ink text-white">
+      {/* Starts behind the header, which is see-through at the top of the page. */}
+      <div id="hero" className="relative -mt-20 overflow-hidden bg-ink pt-20 text-white">
         <div className="wrap flex flex-col justify-center pt-10 md:min-h-[30rem] md:py-12">
           <div className="relative z-10 md:max-w-[21rem] lg:max-w-[30rem]">
             <h1 className="text-4xl lg:text-[3.25rem]">
@@ -52,6 +53,7 @@ function Hero() {
           fetchPriority="high"
           className="hero-portrait"
         />
+        <div aria-hidden className="absolute inset-x-0 top-0 hidden h-32 bg-linear-to-b from-ink/85 to-transparent md:block" />
 
         <div className="relative h-36 overflow-hidden sm:h-48 md:h-56 lg:h-64">
           <Imigongo size={64} className="absolute inset-x-0 bottom-0 h-16! md:h-24!" />
