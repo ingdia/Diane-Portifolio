@@ -25,10 +25,22 @@ export const timeline = [
     detail: 'Main contributor to the web app, and a developer on the Java API.',
   },
   {
-    when: 'September 2025 to April 2026',
-    what: 'Software developer intern',
+    when: 'January to June 2026',
+    what: 'Software engineer intern',
     where: 'Igire Rwanda Organization, home of SheCanCODE',
-    detail: 'Started as a trainee. Built the SheCanCODE website, and worked on DSE & ME, a platform that tracks digital skills training.',
+    detail: 'Built the SheCanCODE website in Next.js, and backend services in Java and Spring Boot.',
+  },
+  {
+    when: 'September 2025 to February 2026',
+    what: 'Software engineer trainee',
+    where: 'Igire Rwanda Organization, SheCanCODE bootcamp',
+    detail: 'Worked in the capstone team on DSE & ME, a platform that tracks digital skills training.',
+  },
+  {
+    when: 'April 2025 to April 2026',
+    what: 'Full-stack and mobile engineer',
+    where: '3DP, Data Driven Decision Partners, Kigali',
+    detail: 'Hired on the recommendation of kLab TekHer. Worked on several software projects.',
   },
   {
     when: 'September 2024 to July 2027',
@@ -36,8 +48,8 @@ export const timeline = [
     where: 'African Leadership University, Kigali',
   },
   {
-    when: 'April 2024 to August 2025',
-    what: 'Full-stack and mobile developer intern',
+    when: 'December 2024 to August 2025',
+    what: 'Software engineer apprentice',
     where: 'kLab, Kigali',
     detail: 'Built FoSupply, a React Native app that connects farmers to markets.',
   },
