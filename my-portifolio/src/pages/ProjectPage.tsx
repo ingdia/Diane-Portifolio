@@ -24,15 +24,15 @@ function ProjectPage() {
   return (
     <main>
       <div className={tones[project.tone]}>
-        <div className="wrap pt-12 md:pt-20">
-          <h1 className="text-[clamp(2.4rem,8vw,6.5rem)]">{project.name}</h1>
-          <div className="mt-6 grid gap-x-16 gap-y-6 md:grid-cols-[1.4fr_1fr]">
-            <p className="max-w-[32ch] text-2xl leading-snug sm:text-3xl">{project.tagline}</p>
+        <div className="wrap pt-10 md:pt-14">
+          <h1 className="text-3xl sm:text-5xl">{project.name}</h1>
+          <div className="mt-4 grid gap-x-16 gap-y-6 md:grid-cols-[1.4fr_1fr]">
+            <p className="max-w-[42ch] text-lg leading-snug sm:text-xl">{project.tagline}</p>
             <div>
-              <p className="text-lg">{project.role}</p>
+              <p>{project.role}</p>
               <ul className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 font-semibold">
                 <li>
-                  <a href={mainLink.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-white px-5 py-3 text-ink hover:underline">
+                  <a href={mainLink.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-white px-4 py-2.5 text-ink hover:underline">
                     {mainLink.label}
                     <ArrowUpRight size={18} aria-hidden />
                   </a>
@@ -49,20 +49,20 @@ function ProjectPage() {
             </div>
           </div>
         </div>
-        <ProjectVisual project={project} className="mt-12 aspect-[4/3] md:mt-16 md:aspect-[2/1] md:max-h-[46rem] md:w-full" frame="w-[86%] md:w-[62%] md:max-w-[62rem]" />
+        <ProjectVisual project={project} className="mt-10 aspect-[4/3] md:mt-12 md:aspect-[2/1] md:max-h-[40rem] md:w-full" frame="w-[86%] md:w-[62%] md:max-w-[52rem]" />
       </div>
 
-      <div className="wrap grid gap-x-16 gap-y-12 py-16 md:grid-cols-[1.6fr_1fr] md:py-24">
+      <div className="wrap grid gap-x-16 gap-y-12 py-14 md:grid-cols-[1.6fr_1fr] md:py-20">
         <div>
           {project.about.map((paragraph) => (
-            <p key={paragraph} className="mb-5 max-w-[60ch] text-xl leading-relaxed">
+            <p key={paragraph} className="mb-4 max-w-[64ch] text-lg leading-relaxed">
               {paragraph}
             </p>
           ))}
-          <h2 className="mt-12 text-3xl">What I built</h2>
+          <h2 className="mt-10 text-2xl">What I built</h2>
           <ul className="mt-5 max-w-[64ch]">
             {project.built.map((item) => (
-              <li key={item} className="border-t-2 border-ink py-4 dark:border-white/60">
+              <li key={item} className="border-t border-ink/30 py-4 dark:border-white/30">
                 {item}
               </li>
             ))}
@@ -70,20 +70,20 @@ function ProjectPage() {
         </div>
         <aside className="grid content-start gap-10">
           <div>
-            <h2 className="text-2xl">Built with</h2>
-            <p className="mt-3 text-lg">{project.stack.join(', ')}</p>
+            <h2 className="text-lg">Built with</h2>
+            <p className="mt-2">{project.stack.join(', ')}</p>
           </div>
           {shares.length > 0 && (
             <div>
-              <h2 className="text-2xl">My share of the commits</h2>
+              <h2 className="text-lg">My share of the commits</h2>
               {shares.map(({ name, mine, total }) => (
                 <div key={name} className="mt-4">
                   <p>
                     {name}: {mine} of {total}
                   </p>
-                  <div className="mt-1.5 h-9 bg-clay">
+                  <div className="mt-1.5 h-5 bg-clay">
                     <div className="h-full" style={{ width: `${(mine / total) * 100}%` }}>
-                      <Imigongo pattern="zigzag" size={36} />
+                      <Imigongo pattern="zigzag" size={20} />
                     </div>
                   </div>
                 </div>
@@ -93,13 +93,13 @@ function ProjectPage() {
         </aside>
       </div>
 
-      <Link to={`/work/${next.slug}`} className="group block border-t-2 border-ink dark:border-white/60">
-        <span className="wrap flex items-center justify-between gap-6 py-10 md:py-14">
+      <Link to={`/work/${next.slug}`} className="group block border-t border-ink/30 dark:border-white/30">
+        <span className="wrap flex items-center justify-between gap-6 py-8 md:py-10">
           <span>
-            <span className="block text-lg">Next project</span>
-            <span className="display block text-[clamp(1.9rem,5vw,3.75rem)]">{next.name}</span>
+            <span className="block text-[15px]">Next project</span>
+            <span className="block font-semibold text-2xl sm:text-3xl">{next.name}</span>
           </span>
-          <ArrowRight aria-hidden className="size-10 shrink-0 transition-transform group-hover:translate-x-2 md:size-14" />
+          <ArrowRight aria-hidden className="size-7 shrink-0 transition-transform group-hover:translate-x-2" />
         </span>
       </Link>
     </main>

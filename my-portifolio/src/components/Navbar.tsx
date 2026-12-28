@@ -38,7 +38,7 @@ function Navbar() {
           key={id}
           to={`/#${id}`}
           aria-current={active === id ? 'true' : undefined}
-          className={`px-2.5 py-2.5 font-semibold underline-offset-8 hover:underline sm:px-4 ${
+          className={`px-2.5 py-2.5 font-medium underline-offset-8 hover:underline sm:px-4 ${
             active === id ? 'text-blue underline decoration-2 dark:text-sky' : ''
           }`}
         >

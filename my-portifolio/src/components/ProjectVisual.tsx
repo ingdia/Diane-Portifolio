@@ -16,7 +16,7 @@ function ProjectVisual({ project, className = '', frame = 'w-[84%]' }: ProjectVi
 
   return (
     <div className={`relative overflow-hidden ${className}`}>
-      <Imigongo pattern={pattern} palette={toned[tone]} size={pattern === 'diamonds' ? 200 : 170} className="absolute inset-0" />
+      <Imigongo pattern={pattern} palette={toned[tone]} size={pattern === 'diamonds' ? 120 : 104} className="absolute inset-0" />
       {phone ? (
         <div className="absolute inset-0 flex items-end justify-center gap-[5%]">
           {images.map((src) => (
@@ -24,14 +24,14 @@ function ProjectVisual({ project, className = '', frame = 'w-[84%]' }: ProjectVi
               key={src}
               src={src}
               alt=""
-              className={`aspect-[0.606] h-[88%] rounded-t-[1.75rem] border-x-[7px] border-t-[7px] border-ink bg-ink object-cover object-top ring-1 ring-white/30 ${lift}`}
+              className={`aspect-[0.606] h-[88%] rounded-t-[1.75rem] border-x-[6px] border-t-[6px] border-ink bg-ink object-cover object-top ring-1 ring-white/30 ${lift}`}
             />
           ))}
         </div>
       ) : (
         <div className="absolute inset-0 grid place-items-center">
           <div className={`${frame} overflow-hidden rounded-lg bg-ink shadow-[0_18px_40px_rgb(0_0_0/0.45)] ring-1 ring-white/30 ${lift}`}>
-            <p className="truncate px-4 py-1.5 text-center text-[13px] text-white/80">{new URL(links[0].href).hostname.replace('www.', '')}</p>
+            <p className="truncate px-4 py-1.5 text-center text-xs text-white/80">{new URL(links[0].href).hostname.replace('www.', '')}</p>
             <img src={images[0]} alt="" className="aspect-[16/10] w-full object-cover object-top" />
           </div>
         </div>

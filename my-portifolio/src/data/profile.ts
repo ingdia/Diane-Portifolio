@@ -10,7 +10,7 @@ export const timeline = [
     when: '2026 to now',
     what: 'Chief Technology Officer',
     where: 'VisionGuard, Kigali',
-    detail: 'Technical lead for the company that makes E-Mboni, a wearable assistant for people who are blind.',
+    detail: 'Technical lead for the company that makes E-\u2060Mboni, a wearable assistant for people who are blind.',
   },
   {
     when: '2026 to now',

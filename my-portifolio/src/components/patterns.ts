@@ -23,17 +23,17 @@ export const signature: Palette = {
   stripes: [INK, EARTH, INK, BLUE],
 }
 
-const duo = (base: string, line: string, spark: string): Palette => ({
-  centre: [base, line, base, line, spark],
+const duo = (base: string, line: string): Palette => ({
+  centre: [base, line, base, line, base],
   corner: [line, base, line, base, line],
   ground: base,
-  stripes: [line, line, line, spark],
+  stripes: [line, line, line, line],
 })
 
-/** Two close shades and one spark, calm enough to sit behind a screenshot. */
+/** Two close shades, calm enough to sit behind a screenshot. */
 export const toned: Record<Tone, Palette> = {
-  blue: duo('#0b4fc4', '#083c98', '#9cc4ff'),
-  earth: duo('#a63a1c', '#7f2912', '#ffab8f'),
-  ink: duo('#17100e', '#3b2a24', '#c4502d'),
-  clay: duo('#f3d9cd', '#e3b39d', '#a63a1c'),
+  blue: duo('#0b4fc4', '#083c98'),
+  earth: duo('#a63a1c', '#7f2912'),
+  ink: duo('#17100e', '#3b2a24'),
+  clay: duo('#f3d9cd', '#e3b39d'),
 }
