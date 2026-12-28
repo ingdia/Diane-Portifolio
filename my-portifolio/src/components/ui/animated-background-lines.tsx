@@ -11,7 +11,6 @@ interface AnimatedHeroBackgroundProps {
 const AnimatedHeroBackground: React.FC<AnimatedHeroBackgroundProps> = ({
   lineColors = ["#00BFA6", "#8E44AD"],
   textGradientColors = ["#00BFA6", "#8E44AD", "#4A90E2"],
-  lightModeBg = "#f9fafb",
   darkModeBg = "#0f172a",
 }) => {
   const lineWrapperTops = ["10%", "30%", "50%", "70%", "90%"];

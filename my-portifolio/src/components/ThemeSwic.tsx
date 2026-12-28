@@ -1,25 +1,22 @@
-import { useContext } from "react";
-import { ThemeContext } from "../context/ThemeContext";
-import { Sun, Moon } from "lucide-react";
+import { useContext } from 'react'
+import { ThemeContext } from '../context/ThemeContext'
+import { Sun, Moon } from 'lucide-react'
 
 export default function ThemeSwitcher() {
+  const context = useContext(ThemeContext)
+  if (!context) throw new Error('ThemeSwitcher must be used inside ThemeProvider')
 
-  const context = useContext(ThemeContext);
-  if (!context) throw new Error("ThemeSwitcher must be used inside ThemeProvider");
-
-  const { theme, toggleTheme } = context;
+  const { theme, toggleTheme } = context
+  const Icon = theme === 'light' ? Moon : Sun
 
   return (
     <button
-      aria-label="Toggle Dark Mode"
-      className="p-2 rounded-full transition-all hover:scale-110 bg-gray-100 dark:bg-gray-700 hover:bg-purple-100 dark:hover:bg-purple-900"
+      type="button"
+      aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+      className="grid size-11 shrink-0 cursor-pointer place-items-center bg-clay text-ink hover:bg-earth hover:text-white dark:bg-soot dark:text-white dark:hover:bg-white dark:hover:text-ink"
       onClick={toggleTheme}
     >
-      {theme === "light" ? (
-        <Moon size={20} className="text-gray-700 dark:text-gray-300" />
-      ) : (
-        <Sun size={20} className="text-yellow-500" />
-      )}
+      <Icon size={20} aria-hidden />
     </button>
-  );
+  )
 }

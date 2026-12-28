@@ -1,2 +1,66 @@
 @import "tailwindcss";
+@import "@fontsource-variable/anybody/wdth.css";
+@import "@fontsource-variable/figtree/wght.css";
+
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Anybody Variable", "Arial Black", system-ui, sans-serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+
+  /* Taken from the portrait: the satin dress and the wooden wall. */
+  --color-blue: #0b4fc4;
+  --color-sky: #9cc4ff;
+  --color-earth: #a63a1c;
+  --color-ember: #ffab8f;
+  --color-clay: #f3d9cd;
+  --color-ink: #17100e;
+  --color-soot: #221916;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-white font-sans text-[17px] leading-relaxed text-ink antialiased dark:bg-ink dark:text-white;
+}
+
+h1,
+h2,
+h3,
+.display {
+  @apply font-display font-extrabold text-balance;
+  font-stretch: 118%;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.wrap {
+  @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8;
+}
+
+.section-title {
+  @apply text-[clamp(2.1rem,5vw,4rem)];
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
