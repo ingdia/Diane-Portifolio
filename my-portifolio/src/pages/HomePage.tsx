@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
 import Hero from '../sections/Hero'
-import Projects from '../sections/Projects'
-import Contributions from '../sections/Contributions'
 import About from '../sections/About'
+import Projects from '../sections/Projects'
+import Experience from '../sections/Experience'
+import Services from '../sections/Services'
 
 function HomePage() {
   useEffect(() => {
@@ -12,9 +13,10 @@ function HomePage() {
   return (
     <main>
       <Hero />
-      <Projects />
-      <Contributions />
       <About />
+      <Projects />
+      <Experience />
+      <Services />
     </main>
   )
 }

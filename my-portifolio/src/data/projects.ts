@@ -8,6 +8,7 @@ import farmhub from '../assets/projects/farmhub.webp'
 import docClassifier from '../assets/projects/doc-classifier.webp'
 import aluSparkRole from '../assets/projects/alu-spark-role.webp'
 import aluSparkAdmin from '../assets/projects/alu-spark-admin.webp'
+import type { Turns } from '../components/patterns'
 
 const gh = (repo: string) => `https://github.com/${repo}`
 
@@ -25,7 +26,8 @@ export interface Project {
   tagline: string
   role: string
   tone: Tone
-  pattern: 'diamonds' | 'zigzag'
+  /** The project's own pattern. No two are the same. */
+  turns: Turns
   images: string[]
   phone?: boolean
   about: string[]
@@ -43,7 +45,7 @@ export const projects: Project[] = [
     tagline: 'Bookkeeping, evidence and e-\u2060signatures for small businesses and NGOs in Rwanda',
     role: 'Main contributor to the web app, and developer on the API',
     tone: 'blue',
-    pattern: 'zigzag',
+    turns: [2, 3, 1, 0],
     images: [auditinsight],
     about: [
       'Paper receipts and contracts get lost, and an audit needs proof for every transaction. AuditInsight keeps each document next to the transaction it supports, so the records are in order before the auditor asks.',
@@ -69,7 +71,7 @@ export const projects: Project[] = [
     tagline: 'The company behind E-\u2060Mboni, a wearable assistant for people who are blind',
     role: 'Chief Technology Officer',
     tone: 'ink',
-    pattern: 'diamonds',
+    turns: [1, 0, 2, 3],
     images: [eMboni],
     about: [
       'E-Mboni is a small camera you wear. It spots obstacles and hazards, then says out loud what is ahead.',
@@ -94,7 +96,7 @@ export const projects: Project[] = [
     tagline: 'Tracks learners and cohorts in digital skills training',
     role: 'SheCanCODE capstone, most commits on the web app',
     tone: 'earth',
-    pattern: 'diamonds',
+    turns: [0, 1, 2, 3],
     images: [dseMe],
     about: [
       'Training programmes have to show who attended, who finished and what they learned. This platform gives facilitators, programme managers and donors one place to follow every cohort.',
@@ -120,7 +122,7 @@ export const projects: Project[] = [
     tagline: 'Lets parents follow the school bus live',
     role: 'Mobile developer in a team of four',
     tone: 'clay',
-    pattern: 'zigzag',
+    turns: [1, 3, 2, 0],
     images: [saferideLogin, saferideRegister],
     phone: true,
     about: [
@@ -145,7 +147,7 @@ export const projects: Project[] = [
     tagline: 'English, digital skills and mentors for public day school students',
     role: 'Built alone, web app and API',
     tone: 'blue',
-    pattern: 'diamonds',
+    turns: [1, 0, 3, 2],
     images: [eduBridge],
     about: [
       'Students in public day schools often leave without practice in English, computers or job applications. EDU-Bridge gives them lessons in all three, and a mentor to talk to.',
@@ -170,7 +172,7 @@ export const projects: Project[] = [
     tagline: 'A marketplace, equipment rental and pest diagnosis for farmers',
     role: 'Frontend developer in a team of six',
     tone: 'ink',
-    pattern: 'zigzag',
+    turns: [0, 2, 2, 0],
     images: [farmhub],
     about: [
       'FarmHub lets farmers sell to each other, rent equipment and check a sick plant from a photo. The team built it with a React frontend and a Spring Boot API.',
@@ -193,7 +195,7 @@ export const projects: Project[] = [
     tagline: 'Sorts the scanned papers in a credit application',
     role: 'Built alone, from data to deployment',
     tone: 'clay',
-    pattern: 'diamonds',
+    turns: [0, 2, 3, 1],
     images: [docClassifier],
     about: [
       'Before a credit decision, a lender has to sort everything an applicant hands in. This tool reads a scanned page and says which of nine types it is, such as an invoice, a budget or a letter.',
@@ -216,7 +218,7 @@ export const projects: Project[] = [
     tagline: 'Internships at student-led startups',
     role: 'Built alone',
     tone: 'earth',
-    pattern: 'zigzag',
+    turns: [1, 3, 3, 1],
     images: [aluSparkRole, aluSparkAdmin],
     phone: true,
     about: [

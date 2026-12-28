@@ -13,7 +13,7 @@ export default function ThemeSwitcher() {
     <button
       type="button"
       aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-      className="grid size-11 shrink-0 cursor-pointer place-items-center bg-clay text-ink hover:bg-earth hover:text-white dark:bg-soot dark:text-white dark:hover:bg-white dark:hover:text-ink"
+      className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg hover:bg-mist dark:hover:bg-soot"
       onClick={toggleTheme}
     >
       <Icon size={20} aria-hidden />

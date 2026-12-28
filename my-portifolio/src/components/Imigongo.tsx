@@ -1,60 +1,38 @@
 import { useId } from 'react'
-import { signature, type Palette } from './patterns'
-
-/**
- * Patterns after imigongo, the Rwandan art of raised geometric lines
- * in black, white and earth red.
- */
-
-const diamond = (cx: number, cy: number, r: number) => `${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}`
-
-const corners = [
-  [0, 0],
-  [120, 0],
-  [0, 120],
-  [120, 120],
-]
+import { usePattern } from '../context/PatternContext'
+import { turnAt, type Palette, type Turns } from './patterns'
+import Tile, { TILE, TileStripes } from './Tile'
 
 interface ImigongoProps {
-  pattern: 'diamonds' | 'zigzag'
+  /** Leave out to follow the pattern the visitor makes. */
+  turns?: Turns
   palette?: Palette
-  /** Width of one repeat, in pixels. */
+  /** Width of one repeat (two tiles), in pixels. */
   size?: number
   className?: string
 }
 
-function Imigongo({ pattern, palette = signature, size = 120, className = '' }: ImigongoProps) {
+/** Fills its box with a repeating pattern. */
+function Imigongo({ turns, palette, size = 120, className = '' }: ImigongoProps) {
   const id = useId()
+  const shared = usePattern()
+  const shown = turns ?? shared.turns
 
   return (
     <svg aria-hidden className={`block ${className}`} width="100%" height="100%">
       <defs>
-        {pattern === 'diamonds' ? (
-          <pattern id={id} width="120" height="120" patternUnits="userSpaceOnUse" patternTransform={`scale(${size / 120})`}>
-            {corners.flatMap(([x, y]) =>
-              palette.corner.map((fill, i) => (
-                <polygon key={`${x}-${y}-${i}`} points={diamond(x, y, 60 - i * 12)} fill={fill} />
-              )),
-            )}
-            {palette.centre.map((fill, i) => (
-              <polygon key={i} points={diamond(60, 60, 60 - i * 12)} fill={fill} />
-            ))}
-          </pattern>
-        ) : (
-          <pattern id={id} width="80" height="80" patternUnits="userSpaceOnUse" patternTransform={`scale(${size / 80})`}>
-            <rect width="80" height="80" fill={palette.ground} />
-            {[-1, 0, 1, 2, 3, 4, 5, 6].map((row) => {
-              const y = row * 20
-              return (
-                <polygon
-                  key={row}
-                  points={`0,${y} 40,${y - 40} 80,${y} 80,${y + 13} 40,${y - 27} 0,${y + 13}`}
-                  fill={palette.stripes[(row + 4) % 4]}
-                />
-              )
-            })}
-          </pattern>
-        )}
+        <TileStripes id={`${id}-stripes`} palette={palette} />
+        <pattern id={id} width={TILE * 2} height={TILE * 2} patternUnits="userSpaceOnUse" patternTransform={`scale(${size / (TILE * 2)})`}>
+          {[0, 1, 2, 3].map((i) => {
+            const column = i % 2
+            const row = Math.floor(i / 2)
+            return (
+              <g key={i} transform={`translate(${column * TILE} ${row * TILE}) rotate(${turnAt(shown, column, row) * 90} ${TILE / 2} ${TILE / 2})`}>
+                <Tile stripes={`${id}-stripes`} />
+              </g>
+            )
+          })}
+        </pattern>
       </defs>
       <rect width="100%" height="100%" fill={`url(#${id})`} />
     </svg>

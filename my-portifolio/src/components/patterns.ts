@@ -1,33 +1,32 @@
 import type { Tone } from '../data/projects'
 
-export const INK = '#17100e'
-export const WHITE = '#fffaf7'
-export const EARTH = '#a63a1c'
-export const BLUE = '#0b4fc4'
+/**
+ * How the four tiles of a pattern are turned, in quarter turns:
+ * top left, top right, bottom left, bottom right.
+ */
+export type Turns = [number, number, number, number]
 
 export interface Palette {
-  /** Rings of the centred diamonds, outside to inside. */
-  centre: string[]
-  /** Rings of the diamonds between them. */
-  corner: string[]
-  /** Ground and stripes of the zigzag. */
-  ground: string
-  stripes: string[]
+  /** Bands around one corner of the tile, outside to inside. */
+  near: string[]
+  /** Bands around the opposite corner. */
+  far: string[]
 }
 
-/** The full imigongo colours, for the hero, the footer and the bars. */
+const INK = '#17100e'
+const WHITE = '#fffaf7'
+const EARTH = '#a63a1c'
+const BLUE = '#0b4fc4'
+
+/** The imigongo colours, with the blue of the portrait. */
 export const signature: Palette = {
-  centre: [INK, WHITE, EARTH, WHITE, INK],
-  corner: [EARTH, WHITE, INK, WHITE, BLUE],
-  ground: WHITE,
-  stripes: [INK, EARTH, INK, BLUE],
+  near: [INK, WHITE, EARTH, WHITE, INK],
+  far: [EARTH, WHITE, INK, WHITE, BLUE],
 }
 
 const duo = (base: string, line: string): Palette => ({
-  centre: [base, line, base, line, base],
-  corner: [line, base, line, base, line],
-  ground: base,
-  stripes: [line, line, line, line],
+  near: [base, line, base, line, base],
+  far: [line, base, line, base, line],
 })
 
 /** Two close shades, calm enough to sit behind a screenshot. */
@@ -37,3 +36,6 @@ export const toned: Record<Tone, Palette> = {
   ink: duo('#17100e', '#3b2a24'),
   clay: duo('#f3d9cd', '#e3b39d'),
 }
+
+/** The turn of the tile at a column and row, when four tiles repeat. */
+export const turnAt = (turns: Turns, column: number, row: number) => turns[(row % 2) * 2 + (column % 2)]
