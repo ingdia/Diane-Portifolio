@@ -13,9 +13,9 @@ export interface Palette {
   far: string[]
 }
 
-export const INK = '#17100e'
-export const WHITE = '#fffaf7'
-export const EARTH = '#a63a1c'
+const INK = '#17100e'
+const WHITE = '#fffaf7'
+const EARTH = '#a63a1c'
 const BLUE = '#0b4fc4'
 
 /** The imigongo colours, with the blue of the portrait. */
