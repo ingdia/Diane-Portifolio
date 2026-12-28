@@ -5,9 +5,9 @@ import { profile } from '../data/profile'
 import { projects } from '../data/projects'
 
 const places = [
+  { name: 'EarthEnable', role: 'Full-stack and mobile developer' },
   { name: 'VisionGuard', role: 'Chief Technology Officer' },
   { name: 'AuditInsight', role: 'Main web contributor' },
-  { name: 'SheCanCODE', role: 'Software engineer intern' },
   { name: 'African Leadership University', role: 'BA Software Engineering' },
 ]
 
