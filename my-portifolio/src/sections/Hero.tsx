@@ -24,25 +24,36 @@ function Hero() {
       {/* Starts behind the header, which is see-through at the top of the page. */}
       <div id="hero" className="relative -mt-20 overflow-hidden bg-ink pt-20 text-white">
         <div className="wrap flex flex-col justify-center pt-10 md:min-h-[30rem] md:py-12">
-          <div className="relative z-10 md:max-w-[21rem] lg:max-w-[30rem]">
-            <h1 className="text-4xl lg:text-[3.25rem]">
-              <span lang="rw">Muraho</span>, I’m <span className="whitespace-nowrap">{profile.name}</span>
+          <div className="relative z-10 md:w-[21rem] lg:w-[29rem] xl:w-[35rem]">
+            <h1 className="text-[2.6rem] leading-[1.05]! lg:text-[3.25rem] xl:text-[3.75rem]">
+              <span lang="rw">Muraho</span>, I’m <br />
+              {profile.name}
             </h1>
-            <p className="mt-4 text-lg font-semibold text-sky lg:text-2xl">Software engineer, web and mobile</p>
-            <p className="mt-5 text-lg">
-              I build web and mobile apps for schools, families and small businesses in Rwanda, from the interface to
-              the API.
-            </p>
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:flex md:grid lg:flex">
-              <Link to="/#projects" className="button col-span-2 justify-center bg-white text-ink hover:bg-sky">
-                See my projects
-              </Link>
-              <a href={profile.github} target="_blank" rel="noreferrer" className="button justify-center border-white/50! hover:border-white!">
-                GitHub
-              </a>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" className="button justify-center border-white/50! hover:border-white!">
-                LinkedIn
-              </a>
+            <div className="mt-6 grid gap-x-7 gap-y-3 border-t border-white/35 pt-5 xl:mt-7 xl:grid-cols-[10.5rem_1fr]">
+              <p className="text-lg leading-snug font-semibold">Software engineer, web and mobile</p>
+              <p className="text-lg text-clay">
+                I build web and mobile apps for schools, families and small businesses in Rwanda, from the interface to
+                the API.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 font-semibold sm:gap-x-6 xl:col-start-2">
+                <Link to="/#projects" className="button bg-white text-ink hover:bg-clay">
+                  See my projects
+                </Link>
+                {[
+                  { label: 'GitHub', href: profile.github },
+                  { label: 'LinkedIn', href: profile.linkedin },
+                ].map(({ label, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="py-2 underline decoration-earth decoration-3 underline-offset-[7px] hover:decoration-ember"
+                  >
+                    {label}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
